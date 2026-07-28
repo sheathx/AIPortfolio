@@ -256,6 +256,12 @@ h1 {
   width: min(280px, 52vw);
   min-height: 220px;
   place-items: center;
+  cursor: grab;
+  touch-action: none;
+  animation: none;
+  transform: translate3d(var(--avatar-x, 0), var(--avatar-y, 0), 0);
+  transition: filter 0.2s ease;
+  will-change: transform;
 }
 
 .portrait-wrap::before {
@@ -271,6 +277,52 @@ h1 {
   object-position: center 42%;
   transform: scale(1.34);
   filter: saturate(0.95);
+}
+
+.portrait-wrap.is-dragging {
+  z-index: 12;
+  cursor: grabbing;
+  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.16));
+}
+
+.avatar3d {
+  position: relative;
+  overflow: visible;
+  user-select: none;
+}
+
+.avatar3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.32s ease;
+}
+
+.avatar3d.is-ready canvas {
+  opacity: 1;
+}
+
+.avatar3d::after {
+  position: absolute;
+  inset: auto 18% 5% 18%;
+  z-index: -1;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(17, 17, 17, 0.12), transparent 68%);
+  filter: blur(10px);
+  content: "";
+  pointer-events: none;
+}
+
+.avatar3d--small::after {
+  inset: auto 20% -8% 20%;
+  height: 26%;
+  opacity: 0.5;
+}
+
+.avatar3d.is-failed {
+  background: url("./assets/portfolio-avatar.png") center / cover no-repeat;
 }
 
 .nameplate {
@@ -444,7 +496,7 @@ h1 {
   height: 58px;
   margin: 0 auto 34px;
   place-items: center;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .chat-avatar img {
@@ -631,6 +683,10 @@ h1 {
   object-fit: cover;
   opacity: 0.92;
   transform: scale(1.36) translateY(6%);
+}
+
+.profile-photo.avatar3d {
+  min-height: 330px;
 }
 
 .profile-copy h2,
@@ -823,6 +879,12 @@ h1 {
   margin: 18px auto 0;
   opacity: 0.92;
   transform: scale(1.06);
+}
+
+.fun-avatar {
+  width: min(320px, 72%);
+  height: clamp(190px, 34vw, 300px);
+  margin: 12px auto 0;
 }
 
 .contact-card {

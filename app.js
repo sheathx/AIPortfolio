@@ -203,7 +203,7 @@ Language: English.
       question: "Who are you? I want to know more about you.",
       html: `
         <section class="answer-section profile-answer">
-          <div class="profile-photo"><img src="./assets/portfolio-avatar.png" alt=""></div>
+          <div class="profile-photo avatar3d avatar3d--profile" data-avatar-3d data-avatar-kind="profile" aria-hidden="true"></div>
           <div class="profile-copy">
             <h2>Raheem Burgess</h2>
             <div class="profile-meta"><span>Kingston, Jamaica</span><span>4+ years experience</span></div>
@@ -281,7 +281,7 @@ Language: English.
           <h2>Work Style</h2>
           <div class="fun-card">
             <p>I like practical systems: tools that reduce confusion, documentation that actually helps people, and AI products that become editable, useful workflows instead of generic output.</p>
-            <img src="./assets/portfolio-avatar.png" alt="">
+            <div class="fun-avatar avatar3d avatar3d--fun" data-avatar-3d data-avatar-kind="fun" aria-hidden="true"></div>
           </div>
           <p>Outside of the formal resume, the clearest pattern is that I keep gravitating toward projects where support operations, structured data, and software meet: NFC medical records, AI website generation, endpoint readiness, and internal deployment workflows.</p>
         </section>`
