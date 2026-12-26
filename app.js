@@ -30,6 +30,7 @@ Systems Engineer at Sutherland Global Services, February 2024 to present, Kingst
 Infrastructure Specialist at Sutherland Global Services, 2020 to 2023, Kingston, Jamaica. Delivered multi-channel technical support through email, phone, chat, and remote assistance for workstation, access, software, remote desktop, and connectivity issues. Troubleshot Windows user issues, application access problems, virtual desktop sessions, remote assistance sessions, and basic network incidents. Managed service desk tickets from intake through resolution or escalation. Supported data entry, database/data management, reporting, asset, user, and system information tracking. Translated technical problems into clear instructions for non-technical users.
 
 Selected projects:
+Unified Digital Health Group (UDHG) Website: a corporate website for a Jamaican digital health technology company, presenting its mission, MediLink, technology, partnerships, news, and contact information. Website: https://www.udhgc.com/
 Medi-Link NFC Medical Band System: designed an NFC-enabled emergency medical band concept that stores critical offline medical fields such as name, blood type, allergies, chronic conditions, last doctor visit date, and a UID/short URL pointer to full records. Planned compact data encoding with record versions, verification status, checksums, codes/enums, and fixed-length fields.
 Begoogable AI Website Builder: working on an AI-powered website generation platform that turns user ideas into usable website wireframes, landing pages, and editable site structures. Focus areas include AI design quality, editable blocks, reducing generic AI output, and local business visibility through better structured website content.
 Internal Software Replacement Deployment Support: installation, rollout coordination, documentation, user readiness, and communication between BRMs, Service Desk, Infrastructure, and end users.
@@ -55,7 +56,9 @@ Language: English.
     tools:
       "Raheem has hands-on experience with Microsoft 365, Excel reporting, ticketing systems, SCCM, SentinelOne/S1, BitLocker, Zscaler, BeyondTrust, Azure Virtual Desktop, VPN validation, Windows troubleshooting, and remote assistance. His development stack includes Java, C, HTML, CSS, WordPress, Shopify, database/data management, SEO, and graphic design.",
     projects:
-      "Strong project examples include Medi-Link, an NFC emergency medical band concept with compact offline medical data encoding; Begoogable, an AI-powered website builder focused on better generated page structure and local business visibility; and internal deployment work replacing a high-latency legacy tool with a new application supported by documentation, rollout coordination, and user readiness.",
+      "Strong project examples include the Unified Digital Health Group website (https://www.udhgc.com/), presenting the Jamaican digital health company and MediLink; Medi-Link, an NFC emergency medical band concept; and Begoogable, an AI-powered website builder.",
+    udhg:
+      "The Unified Digital Health Group website presents a Jamaican digital health company, its MediLink platform, technology, partnerships, news, and contact information. Visit https://www.udhgc.com/.",
     contact:
       "You can contact Raheem by email at raheemburgess86@gmail.com or phone at 876-459-8150. His socials are GitHub: github.com/sheathx, LinkedIn: linkedin.com/in/raheemkhalidburgess, X: x.com/imbrgs, and Instagram: instagram.com/imbrgs.",
     roles:
@@ -129,6 +132,14 @@ Language: English.
     projects: {
       title: "Projects",
       cards: [
+        {
+          type: "link",
+          kicker: "Digital Health Website",
+          title: "Unified Digital Health Group",
+          body: "A corporate website presenting UDHG, its MediLink platform, technology, partnerships, and news.",
+          meta: "Visit website ↗",
+          href: "https://www.udhgc.com/"
+        },
         {
           kicker: "NFC Medical System",
           title: "Medi-Link",
@@ -224,6 +235,11 @@ Language: English.
         <section class="answer-section projects-answer">
           <h2>My Projects</h2>
           <div class="project-carousel" data-project-carousel>
+            <article class="project-card project-card-linked" style="--project-bg: linear-gradient(180deg, #073d3d, #061e25); --project-glow: radial-gradient(circle, rgba(17,159,146,.8), transparent 62%);">
+              <small>Digital Health Website</small>
+              <strong>UDHG</strong>
+              <p>A website for Unified Digital Health Group and its MediLink platform. <a href="https://www.udhgc.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></p>
+            </article>
             <article class="project-card" style="--project-bg: linear-gradient(180deg, #030303, #151515); --project-glow: radial-gradient(circle, rgba(32,125,122,.85), transparent 62%);">
               <small>NFC Medical System</small>
               <strong>Medi-Link</strong>
@@ -452,6 +468,10 @@ Language: English.
         </a>`;
     }
 
+    if (card.type === "link") {
+      return `<a class="folder-info-card folder-link-card" href="${escapeHtml(card.href)}" target="_blank" rel="noopener noreferrer" ${style}>${content}</a>`;
+    }
+
     return `<article class="folder-info-card" ${style}>${content}</article>`;
   }
 
@@ -589,6 +609,7 @@ Language: English.
   function selectLocalAnswer(question) {
     const q = question.toLowerCase();
     if (/^(hi|hello|hey|yo|sup|good morning|good afternoon|good evening)[!.\s]*$/.test(q)) return cannedAnswers.greeting;
+    if (/(udhg|unified digital health group)/.test(q)) return cannedAnswers.udhg;
     if (/(contact|email|phone|linkedin|github|social|instagram|twitter|x\b)/.test(q)) return cannedAnswers.contact;
     if (/(tool|platform|stack|software|technology|tech|skill|skills)/.test(q)) return cannedAnswers.tools;
     if (/(project|portfolio|medi-link|medilink|begoogable|nfc|java|c app|utility|bluebook)/.test(q)) return cannedAnswers.projects;
