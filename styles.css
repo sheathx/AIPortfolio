@@ -809,6 +809,13 @@ h1 {
   line-height: 1.32;
 }
 
+.project-card p a {
+  display: block;
+  margin-top: 8px;
+  color: #fff;
+  font-weight: 700;
+}
+
 .carousel-controls {
   display: flex;
   justify-content: flex-end;
@@ -1317,6 +1324,20 @@ h1 {
 .folder-card-meta {
   margin-top: auto;
   color: #747882;
+}
+
+.folder-link-card {
+  text-decoration: none;
+}
+
+.folder-link-card .folder-card-meta {
+  color: var(--teal);
+}
+
+.folder-link-card:focus-visible,
+.project-card a:focus-visible {
+  outline: 3px solid #2da99d;
+  outline-offset: 3px;
 }
 
 .download-card {

@@ -89,6 +89,7 @@ Introduces Raheem Burgess as an IT Support and Systems Engineering professional 
 
 Highlights work including:
 
+- Unified Digital Health Group website
 - Medi-Link NFC medical band concept
 - Begoogable AI website builder
 - Internal software rollout and deployment support
